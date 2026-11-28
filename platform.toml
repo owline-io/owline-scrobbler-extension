@@ -1,6 +1,7 @@
 [project]
 name = "owline-scrobbler-extension"
-type = "web"
+type = "plugin"
+stack = "chrome"
 ci = "github"
 language = "node"
 
@@ -11,3 +12,6 @@ repo = "owline-io/owline-scrobbler-extension"
 [release]
 strategy = "semver"
 changelog = "conventional"
+
+[gitflow.protection]
+enforce = true
