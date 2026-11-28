@@ -1,0 +1,13 @@
+[project]
+name = "owline-scrobbler-extension"
+type = "web"
+ci = "github"
+language = "node"
+
+[source_host]
+kind = "github"
+repo = "owline-io/owline-scrobbler-extension"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
