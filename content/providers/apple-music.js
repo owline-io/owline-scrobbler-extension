@@ -34,11 +34,14 @@ function getTrackInfo() {
 }
 
 function isPlaying() {
+  if (anyMediaPlaying()) return true;
   const btn = document.querySelector('[class*="playback-play"]')
     || document.querySelector("amp-playback-controls-play-pause");
   if (!btn) return false;
-  const label = (btn.getAttribute("aria-label") || btn.getAttribute("aria-checked") || "").toLowerCase();
-  return label.includes("pause") || label === "true";
+  const aria = (btn.getAttribute("aria-label") || "");
+  const checked = (btn.getAttribute("aria-checked") || "").toLowerCase();
+  if (checked === "true") return true;
+  return labelMatches(aria, "pause");
 }
 
 waitForPlayer({

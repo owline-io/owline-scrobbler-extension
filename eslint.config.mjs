@@ -32,6 +32,8 @@ export default [
       globals: {
         parseDurationText: "readonly",
         waitForPlayer: "readonly",
+        anyMediaPlaying: "readonly",
+        labelMatches: "readonly",
       },
     },
   },
@@ -42,7 +44,7 @@ export default [
     },
   },
   {
-    files: ["tests/**/*.js"],
+    files: ["tests/**/*.js", "scripts/**/*.js"],
     languageOptions: {
       sourceType: "commonjs",
       globals: {

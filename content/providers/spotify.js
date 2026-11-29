@@ -40,10 +40,11 @@ function getTrackInfo() {
 }
 
 function isPlaying() {
+  if (anyMediaPlaying()) return true;
   const btn = document.querySelector('[data-testid="control-button-playpause"]');
   if (!btn) return false;
-  const label = (btn.getAttribute("aria-label") || "").toLowerCase();
-  return label.includes("pause");
+  const label = btn.getAttribute("aria-label");
+  return labelMatches(label, "pause");
 }
 
 waitForPlayer({

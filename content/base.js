@@ -110,6 +110,89 @@ function waitForPlayer({ source, hasPlayer, getTrackInfo, isPlaying, pollInterva
   tryStart();
 }
 
+const OWLINE_LABEL_TOKENS = {
+  pause: [
+    "pause",
+    "pausa",
+    "pausar",
+    "pausieren",
+    "anhalten",
+    "pauzeren",
+    "pauze",
+    "wstrzymaj",
+    "pozastavit",
+    "keskeytä",
+    "duraklat",
+    "szünet",
+    "παύση",
+    "пауза",
+    "приостановить",
+    "призупинити",
+    "暂停",
+    "暫停",
+    "一時停止",
+    "일시중지",
+    "일시 중지",
+    "หยุด",
+    "tạm dừng",
+    "jeda",
+    "השהה",
+    "إيقاف",
+    "रोकें",
+  ],
+  play: [
+    "play",
+    "lecture",
+    "lire",
+    "abspielen",
+    "wiedergeben",
+    "reproducir",
+    "reproduzir",
+    "riproduci",
+    "afspelen",
+    "spela",
+    "afspil",
+    "spille",
+    "toista",
+    "odtwórz",
+    "přehrát",
+    "lejátszás",
+    "oynat",
+    "αναπαραγωγή",
+    "воспроизвести",
+    "відтворити",
+    "播放",
+    "再生",
+    "재생",
+    "เล่น",
+    "phát",
+    "putar",
+    "נגן",
+    "تشغيل",
+    "चलाएँ",
+  ],
+};
+
+function labelMatches(label, kind) {
+  const tokens = OWLINE_LABEL_TOKENS[kind];
+  if (!tokens || !label) return false;
+  const l = String(label).toLowerCase();
+  for (const t of tokens) {
+    if (l.includes(t.toLowerCase())) return true;
+  }
+  return false;
+}
+
+function anyMediaPlaying() {
+  const els = document.querySelectorAll("audio, video");
+  for (const el of els) {
+    if (!el.paused && !el.ended && el.currentTime > 0 && el.readyState > 2) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function parseDurationText(text) {
   if (!text) return null;
   const cleaned = String(text).replace("-", "").trim();
