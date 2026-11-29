@@ -32,6 +32,8 @@ export default [
       globals: {
         parseDurationText: "readonly",
         waitForPlayer: "readonly",
+        anyMediaPlaying: "readonly",
+        labelMatches: "readonly",
       },
     },
   },
